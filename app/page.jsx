@@ -1,63 +1,65 @@
-import Link from 'next/link';
-import { Card } from 'components/card';
-import { ContextAlert } from 'components/context-alert';
-import { Markdown } from 'components/markdown';
-import { RandomQuote } from 'components/random-quote';
-import { getNetlifyContext } from 'utils';
-
-const contextExplainer = `
-The card below is rendered on the server based on the value of \`process.env.CONTEXT\` 
-([docs](https://docs.netlify.com/configure-builds/environment-variables/#build-metadata)):
-`;
-
-const preDynamicContentExplainer = `
-The card content below is fetched by the client-side from \`/quotes/random\` (see file \`app/quotes/random/route.js\`) with a different quote shown on each page load:
-`;
-
-const ctx = getNetlifyContext();
-
 export default function Page() {
-    return (
-        <div className="flex flex-col gap-12 sm:gap-16">
-            <section>
-                <ContextAlert className="mb-6" />
-                <h1 className="mb-4">Netlify Platform Starter – Next.js</h1>
-                <p className="mb-6 text-lg">
-                    Deploy the latest version of Next.js — including Turbopack, React Compiler, and the new caching APIs
-                    — on Netlify in seconds. No configuration or custom adapter required.
-                </p>
-                <Link href="https://docs.netlify.com/frameworks/next-js/overview/" className="btn btn-lg sm:min-w-64">
-                    Read the Docs
-                </Link>
-            </section>
-            {!!ctx && (
-                <section className="flex flex-col gap-4">
-                    <Markdown content={contextExplainer} />
-                    <RuntimeContextCard />
-                </section>
-            )}
-            <section className="flex flex-col gap-4">
-                <Markdown content={preDynamicContentExplainer} />
-                <RandomQuote />
-            </section>
-        </div>
-    );
-}
+  return (
+    <main
+      style={{
+        padding: "60px 20px",
+        fontFamily: "Arial, sans-serif",
+        maxWidth: "900px",
+        margin: "0 auto",
+        lineHeight: "1.6",
+      }}
+    >
+      {/* Hero Section */}
+      <section style={{ textAlign: "center", marginBottom: "60px" }}>
+        <h1 style={{ fontSize: "42px", marginBottom: "10px" }}>
+          Tigerlily Tutoring
+        </h1>
+        <p style={{ fontSize: "20px", color: "#666" }}>
+          Lessons to help your child's knowledge bloom 🌸
+        </p>
+        <button
+          style={{
+            marginTop: "25px",
+            padding: "12px 24px",
+            fontSize: "16px",
+            backgroundColor: "#f4a261",
+            border: "none",
+            borderRadius: "8px",
+            cursor: "pointer",
+          }}
+        >
+          Book a Free Consultation
+        </button>
+      </section>
 
-function RuntimeContextCard() {
-    const title = `Netlify Context: running in ${ctx} mode.`;
-    if (ctx === 'dev') {
-        return (
-            <Card title={title}>
-                <p>Next.js will rebuild any page you navigate to, including static pages.</p>
-            </Card>
-        );
-    } else {
-        const now = new Date().toISOString();
-        return (
-            <Card title={title}>
-                <p>This page was statically-generated at build time ({now}).</p>
-            </Card>
-        );
-    }
+      {/* About Section */}
+      <section style={{ marginBottom: "50px" }}>
+        <h2>About Tigerlily Tutoring</h2>
+        <p>
+          Tigerlily Tutoring provides personalised lessons for primary school
+          children (KS2) and students preparing for the 11+ exams. 
+          We focus on building confidence, strengthening core skills, 
+          and helping every child reach their full potential.
+        </p>
+      </section>
+
+      {/* Services Section */}
+      <section style={{ marginBottom: "50px" }}>
+        <h2>What We Offer</h2>
+        <ul>
+          <li>📘 KS2 English & Maths Support</li>
+          <li>📝 11+ Exam Preparation</li>
+          <li>🌟 Confidence Building & Study Skills</li>
+          <li>👩‍🏫 One-to-One Personalised Lessons</li>
+        </ul>
+      </section>
+
+      {/* Contact Section */}
+      <section>
+        <h2>Get in Touch</h2>
+        <p>Email: info@tigerlilytutoring.co.uk</p>
+        <p>Location: (Buckinghamshire)</p>
+      </section>
+    </main>
+  );
 }
